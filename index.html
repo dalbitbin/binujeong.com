@@ -42,18 +42,10 @@
     }
     .home-event-inner { max-width: 1120px; width: 100%; margin: 0 auto; }
     .home-event-copy { padding-left: 6px; }
-    /* Keep the social rail on the far left, separate from the poster. */
+    /* Keep the poster clear of the shared social rail.
+       Social icon styling and positioning come from style.css, as on profile.html. */
     @media (min-width: 992px) {
       .home-event { padding-left: max(7vw, 92px); }
-      .hybrid-navbar .hybrid-icons {
-        position: fixed;
-        left: 0;
-        right: auto;
-        top: 50%;
-        bottom: auto;
-        transform: translateY(-50%);
-        width: auto;
-      }
     }
     .home-event-kicker {
       font-size: .78rem; font-weight: 600; letter-spacing: .24em;
@@ -115,7 +107,7 @@
 </head>
 <body>
 <!-- ================= NAVBAR ================= -->
-<nav class="navbar hybrid-navbar px-4">
+<nav class="navbar hybrid-navbar px-4 other-page">
   <div class="container-fluid d-flex align-items-center">
     <a class="navbar-brand hybrid-logo js-lang-link" href="index.html">
       <img src="assets/images/woobin-logo.svg" class="logo-img" alt="WOOBIN Home">
