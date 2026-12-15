@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="WOOBIN FAN CONCERT 〈그때, 너에게〉">
+  <meta property="og:description" content="2027.01.02 · 19:40 KST · Unplugged Hongdae">
+  <meta property="og:image" content="https://binujeong.com/assets/images/fancon-poster.jpg">
+  <meta property="og:url" content="https://binujeong.com/fancon.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WOOBIN FAN CONCERT 〈그때, 너에게〉">
+  <meta name="twitter:description" content="2027.01.02 · 19:40 KST · Unplugged Hongdae">
+  <meta name="twitter:image" content="https://binujeong.com/assets/images/fancon-poster.jpg">
+  <title>WOOBIN : Fan Concert</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Page-specific CSS: no changes to style.css required -->
+  <style>
+    .fancon-section { display: block; min-height: 0; margin-top: 5rem; padding: 0 0 5rem; color: #ccc; }
+    .fancon-section .container { max-width: 1100px; }
+    .fancon-poster { display: block; width: 100%; height: auto; max-width: 480px; margin: 0 auto; }
+    .fancon-kicker { display: block; color: #aaa; font-size: .83rem; font-weight: 600; letter-spacing: .2em; margin-bottom: 12px; }
+    .fancon-title { font-size: clamp(2.1rem, 4vw, 3rem); letter-spacing: .02em; line-height: 1.25; margin: 0; color: #fff; }
+    .fancon-info { display: grid; gap: 22px; margin: 0; }
+    .fancon-info-item { display: flex; align-items: flex-start; gap: 16px; }
+    .fancon-info-item > i { font-size: 1.25rem; color: #ccc; margin-top: 2px; }
+    .fancon-label { color: #aaa; display: block; font-size: .82rem; margin-bottom: 4px; }
+    .fancon-info-item p { margin: 0; color: #eee; line-height: 1.65; }
+    .fancon-info-item small { color: #aaa; }
+    .fancon-link { color: #ddd; text-decoration: none; display: inline-flex; align-items: center; gap: 9px; }
+    .fancon-link:hover { color: #fff; text-decoration: underline; }
+    .fancon-reservation, .fancon-notices { margin-top: 64px; padding-top: 44px; border-top: 1px solid #414141; }
+    .fancon-heading { color: #fff; text-align: center; font-size: 1.5rem; font-weight: 700; letter-spacing: .13em; margin-bottom: 12px; }
+    .fancon-muted { color: #aaa; font-size: .9rem; }
+    .fancon-ticket { height: 100%; display: flex; flex-direction: column; padding: 30px; border: 1px solid #4b4b4b; background: #242424; }
+    .fancon-ticket-type { color: #bdbdbd; text-align: center; font-size: .9rem; letter-spacing: .15em; }
+    .fancon-price { color: #fff; text-align: center; font-size: 2rem; font-weight: 700; margin: 14px 0; }
+    .fancon-benefits { padding: 0; margin: 8px 0 28px; list-style: none; }
+    .fancon-benefits li { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; }
+    .fancon-btn { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; color: #1b1b1b; background: #eee; border: 1px solid #eee; padding: 13px 16px; text-decoration: none; font-size: .9rem; font-weight: 600; margin-top: auto; transition: .2s; }
+    .fancon-btn:hover { background: transparent; color: #fff; }
+    .fancon-section a:focus-visible, .fancon-detail summary:focus-visible { outline: 2px solid #eee; outline-offset: 4px; }
+    .fancon-detail { border-bottom: 1px solid #414141; }
+    .fancon-detail summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 20px 0; color: #eee; font-weight: 600; list-style: none; }
+    .fancon-detail summary::-webkit-details-marker { display: none; }
+    .fancon-detail summary::after { content: '+'; font-size: 1.4rem; font-weight: 400; }
+    .fancon-detail[open] summary::after { content: '−'; }
+    .fancon-detail-body { padding: 0 0 22px; line-height: 1.75; }
+    .fancon-detail-body ul { padding-left: 1.25rem; margin-bottom: 0; }
+    .fancon-detail-body li + li { margin-top: 8px; }
+    .fancon-schedule { width: 100%; border-collapse: collapse; }
+    .fancon-schedule td { border-bottom: 1px solid #393939; padding: 10px 8px; vertical-align: top; }
+    .fancon-schedule td:first-child { width: 130px; white-space: nowrap; color: #ddd; font-variant-numeric: tabular-nums; }
+    .fancon-schedule tr:last-child td { border-bottom: 0; }
+    @media (max-width: 767.98px) {
+      .fancon-section { margin-top: 3.5rem; padding: 0 12px 3rem; }
+      .fancon-reservation, .fancon-notices { margin-top: 42px; padding-top: 30px; }
+      .fancon-ticket { padding: 24px; }
+      .fancon-schedule td:first-child { width: 105px; }
+    }
+    .fancon-info-item > i,
+    .fancon-link > i:first-child {
+      flex: 0 0 24px;
+      width: 24px;
+      text-align: center;
+      font-size: 1.25rem;
+      color: #ccc;
+    }
+
+    .fancon-link {
+      gap: 16px;
+    }
+
+    .fancon-link > i:last-child {
+      font-size: .85rem;
+      margin-left: -8px;
+    }
+  </style>
+</head>
+<body class="pt-5">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar hybrid-navbar px-4 other-page">
+  <div class="container-fluid d-flex align-items-center">
+    <a class="navbar-brand hybrid-logo js-lang-link" href="index.html">
+      <img src="assets/images/woobin-logo.svg" class="logo-img" alt="WOOBIN Home">
+    </a>
+    <div class="flex-grow-1"></div>
+    <div class="nav-menu d-none d-lg-flex gap-4 align-items-center pe-2">
+      <a href="profile.html" class="js-lang-link">PROFILE</a>
+      <a href="discography.html" class="js-lang-link">DISCOGRAPHY</a>
+      <a href="gallery.html" class="js-lang-link">GALLERY</a>
+      <a href="video.html" class="js-lang-link">VIDEO</a>
+      <a href="archive.html" class="js-lang-link">ARCHIVE</a>
+      <a href="fancon.html" class="js-lang-link">NOTICE</a>
+    </div>
+    <div class="lang-dropdown ms-4 pe-3">
+      <button class="lang-current" id="langToggle" type="button">KR <i class="bi bi-caret-down-fill"></i></button>
+      <div class="lang-menu" id="langMenu">
+        <div class="lang-item" data-lang="kr">KR</div>
+        <div class="lang-item" data-lang="en">EN</div>
+      </div>
+    </div>
+    <button class="menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="hybrid-icons d-none d-lg-flex flex-column py-5 px-4">
+      <a href="https://youtube.com/@woobin0401" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+      <a href="https://instagram.com/binujeong" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+      <a href="https://www.tiktok.com/@binujeong00" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+      <a href="https://www.yes24.com/product/goods/162930885" target="_blank" rel="noopener noreferrer" aria-label="Album store"><i class="bi bi-bag-heart-fill"></i></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= MOBILE MENU ================= -->
+<div class="offcanvas offcanvas-top full-menu" tabindex="-1" id="mainMenu" aria-label="Main menu">
+  <div class="offcanvas-body d-flex flex-column justify-content-center align-items-center text-center">
+    <a href="profile.html" class="js-lang-link">PROFILE</a>
+    <a href="discography.html" class="js-lang-link">DISCOGRAPHY</a>
+    <a href="gallery.html" class="js-lang-link">GALLERY</a>
+    <a href="video.html" class="js-lang-link">VIDEO</a>
+    <a href="archive.html" class="js-lang-link">ARCHIVE</a>
+    <div class="d-flex justify-content-center gap-5">
+      <a href="https://youtube.com/@woobin0401" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+      <a href="https://instagram.com/binujeong" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+      <a href="https://www.tiktok.com/@binujeong00" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+      <a href="https://www.yes24.com/product/goods/162930885" target="_blank" rel="noopener noreferrer" aria-label="Album store"><i class="bi bi-bag-heart-fill"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FAN CONCERT ================= -->
+<main class="profile-section fancon-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <!-- LEFT: Official poster. Change the filename if needed. -->
+      <div class="col-md-5 text-center">
+        <img src="assets/images/fancon-poster.jpg" alt="WOOBIN FAN CONCERT 〈그때, 너에게〉" class="img-fluid fancon-poster">
+      </div>
+      <!-- RIGHT: Event information -->
+      <div class="col-md-7 ps-md-5">
+        <span class="fancon-kicker">WOOBIN FAN CONCERT</span>
+        <h1 class="profile-name fancon-title">그때, 너에게</h1>
+        <hr class="profile-divider">
+        <div class="fancon-info">
+          <div class="fancon-info-item">
+            <i class="bi bi-calendar-event" aria-hidden="true"></i>
+            <div><span class="fancon-label" data-fancon-en="Date">공연 일시</span><p data-fancon-en="January 2, 2027 (SAT)">2027년 1월 2일 (토)</p><p>19:40 – 21:30 KST</p></div>
+          </div>
+          <div class="fancon-info-item">
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            <div><span class="fancon-label" data-fancon-en="Venue">공연 장소</span><p data-fancon-en="Unplugged Hongdae (B1)">언플러그드 홍대 지하공연장</p><small data-fancon-en="26, Wausan-ro 33-gil, Mapo-gu, Seoul">서울 마포구 와우산로33길 26</small></div>
+          </div>
+          <div class="fancon-info-item">
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            <div><span class="fancon-label" data-fancon-en="Running Time">러닝 타임</span><p data-fancon-en="110 minutes">110분</p></div>
+          </div>
+          <div class="fancon-info-item">
+            <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+            <div><span class="fancon-label" data-fancon-en="Seating">좌석 안내</span><p data-fancon-en="Open seating (unassigned seats)">전석 비지정 좌석제 (자유석)</p></div>
+          </div>
+        </div>
+        <hr class="profile-divider">
+        <a class="fancon-link" href="https://www.instagram.com/p/Dgu2ooJJIB2/" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram" aria-hidden="true"></i><span data-fancon-en="Official Announcement">공식 공연 안내</span></a>
+      </div>
+    </div>
+
+    <!-- ================= TICKET RESERVATION ================= -->
+    <section class="fancon-reservation" aria-labelledby="reservation-heading">
+      <h2 id="reservation-heading" class="fancon-heading" data-fancon-en="TICKET RESERVATION">티켓 예매</h2>
+      <p class="fancon-muted text-center mb-4">2026.12.10 00:00 — 2027.01.01 23:59 KST</p>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6 col-lg-5">
+          <article class="fancon-ticket">
+            <span class="fancon-ticket-type" data-fancon-en="GENERAL ADMISSION">일반 입장권</span>
+            <h3 class="fancon-price">₩50,000</h3>
+            <hr class="profile-divider">
+            <ul class="fancon-benefits">
+              <li><i class="bi bi-check2" aria-hidden="true"></i><span data-fancon-en="Concert admission">공연 입장권</span></li>
+            </ul>
+            <!-- General ticket: venue booking page. Replace with direct form if available. -->
+            <a class="fancon-btn" href="https://www.unplugged-hongdae.com/concert-booking/2027-01-02-%EC%96%B8%ED%94%8C%EB%9F%AC%EA%B7%B8%EB%93%9C-%ED%99%8D%EB%8C%80-%EB%B0%A4%EA%B3%B5%EC%97%B0" target="_blank" rel="noopener noreferrer"><span data-fancon-en="RESERVE GENERAL">일반 입장권 예매</span></a>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-5">
+          <article class="fancon-ticket">
+            <span class="fancon-ticket-type" data-fancon-en="VIP ADMISSION">VIP 입장권</span>
+            <h3 class="fancon-price">₩150,000</h3>
+            <hr class="profile-divider">
+            <ul class="fancon-benefits">
+              <li><i class="bi bi-check2" aria-hidden="true"></i><span data-fancon-en="Concert admission">공연 입장권</span></li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i><span data-fancon-en="Rehearsal viewing">리허설 관람</span></li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i><span data-fancon-en="Random Polaroid">랜덤 폴라로이드</span></li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i><span data-fancon-en="Polaroid photo session with WOOBIN">폴라 체키 참여</span></li>
+            </ul>
+            <a class="fancon-btn" href="https://www.unplugged-hongdae.com/concert-booking/2027-01-02-%EC%96%B8%ED%94%8C%EB%9F%AC%EA%B7%B8%EB%93%9C-%ED%99%8D%EB%8C%80-%EB%82%AE%EA%B3%B5%EC%97%B0" target="_blank" rel="noopener noreferrer"><span data-fancon-en="RESERVE VIP">VIP 입장권 예매</span></a>
+          </article>
+        </div>
+      </div>
+      <p class="fancon-muted text-center mt-4 mb-0" data-fancon-en="Limit: five tickets per person. Check the booking pages for availability.">1인 최대 5매 예매 가능 · 예매 가능 여부는 예매처에서 확인해 주세요.</p>
+    </section>
+
+    <!-- ================= SCHEDULE & NOTICES ================= -->
+    <section class="fancon-notices" aria-labelledby="notice-heading">
+      <h2 id="notice-heading" class="fancon-heading mb-4" data-fancon-en="CONCERT INFORMATION">공연 안내</h2>
+      <details class="fancon-detail" open>
+        <summary><span data-fancon-en="Concert Schedule">공연 일정</span></summary>
+        <div class="fancon-detail-body">
+          <p class="fancon-muted">2027.01.02 · KST</p>
+          <table class="fancon-schedule"><tbody>
+            <tr><td>17:00</td><td data-fancon-en="VIP check-in — staircase inside the blue door on the first floor">VIP 집결 및 확인 — 1층 파란문 안쪽 계단</td></tr>
+            <tr><td>17:30–18:30</td><td data-fancon-en="VIP rehearsal viewing">VIP 리허설 관람</td></tr>
+            <tr><td>18:30–19:00</td><td data-fancon-en="VIP photo session and random Polaroid distribution">VIP 폴라 체키 촬영 및 랜덤 폴라로이드 증정</td></tr>
+            <tr><td>19:20</td><td data-fancon-en="Ticket collection and entry">티켓 배부 및 공연 입장</td></tr>
+            <tr><td>19:40</td><td data-fancon-en="Concert begins">공연 시작</td></tr>
+            <tr><td>21:30</td><td data-fancon-en="Expected end">공연 종료 예정</td></tr>
+          </tbody></table>
+        </div>
+      </details>
+      <details class="fancon-detail">
+        <summary><span data-fancon-en="Reservation & Payment">예매 및 입금 안내</span></summary>
+        <div class="fancon-detail-body"><ul>
+          <li data-fancon-en="Submit the appropriate booking form and follow the organizer’s payment instructions.">해당 티켓 예매 폼을 제출한 후 주최 측의 입금 안내에 따라 입금해 주세요.</li>
+          <li data-fancon-en="Payment must be confirmed within 24 hours of form submission, or the reservation is invalid.">폼 제출 후 24시간 이내 입금이 확인되지 않으면 예매가 무효 처리됩니다.</li>
+          <li data-fancon-en="Enter accurate contact details. Expect a confirmation within three days after verification.">성함, 전화번호, 이메일을 정확히 입력해 주세요. 확인 후 최대 3일 이내 예매 확정 안내가 발송됩니다.</li>
+        </ul></div>
+      </details>
+      <details class="fancon-detail">
+        <summary><span data-fancon-en="Admission & Venue Rules">입장 및 관람 유의사항</span></summary>
+        <div class="fancon-detail-body"><ul>
+          <li data-fancon-en="Collect tickets at B1 with your reservation name and the final digits of your phone number. Entry is in queue order; seating is open.">지하 1층 입구에서 예매자 성함과 전화번호 뒷자리 확인 후 티켓을 수령해 주세요. 대기순으로 입장하며 자유석입니다.</li>
+          <li data-fancon-en="Photography and video are permitted; flash and large tripods or similar equipment are restricted.">사진 및 영상 촬영이 가능하나 플래시, 대형 삼각대 등 보조 기구 사용은 제한됩니다.</li>
+          <li data-fancon-en="Unplugged Café drinks are allowed. There is no dedicated parking.">언플러그드 카페 음료는 반입 가능하며 별도 주차 공간은 없습니다.</li>
+        </ul></div>
+      </details>
+      <details class="fancon-detail">
+        <summary><span data-fancon-en="Cancellation & Refund Policy">취소 및 환불 규정</span></summary>
+        <div class="fancon-detail-body"><ul>
+          <li data-fancon-en="Through December 28, 2026: full refund.">2026년 12월 28일까지: 전액 환불</li>
+          <li data-fancon-en="December 29–January 1: refund minus a ₩2,000 fee.">12월 29일~1월 1일: 취소 수수료 2,000원 공제 후 환불</li>
+          <li data-fancon-en="Deadlines are 23:59 KST. No concert-day refunds.">각 마감일 23:59(KST)까지 접수 기준이며 공연 당일 환불은 불가합니다.</li>
+          <li data-fancon-en="For a refund, contact the organizer with the event name/date, ticket type, reservation name and refund bank details.">환불 요청 시 행사명 및 날짜, 티켓 종류, 예매자 성함, 환불 계좌번호를 담당자에게 보내주세요.</li>
+        </ul></div>
+      </details>
+      <div class="text-center mt-5">
+        <p class="fancon-muted mb-2" data-fancon-en="Reservation Inquiries">예매 문의</p>
+        <a class="fancon-link" href="mailto:eedolz@naver.com"><i class="bi bi-envelope" aria-hidden="true"></i>eedolz@naver.com</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    designed &amp; developed by <a href="https://www.instagram.com/dalbitbin" target="_blank" rel="noopener noreferrer" class="footer-link">달빛빈</a> © 2026
+  </div>
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+<script>
+  (() => {
+    const translations = Array.from(
+      document.querySelectorAll('[data-fancon-en]')
+    ).map(el => ({
+      el,
+      kr: el.textContent,
+      en: el.dataset.fanconEn
+    }));
+
+    function updateFanconLanguage(lang) {
+      const english = lang === 'en';
+
+      document.documentElement.lang = english ? 'en' : 'ko';
+
+      translations.forEach(({ el, kr, en }) => {
+        el.textContent = english ? en : kr;
+      });
+    }
+
+    document.querySelectorAll('.lang-item[data-lang]').forEach(item => {
+      item.addEventListener('click', () => {
+        updateFanconLanguage(item.dataset.lang);
+      });
+    });
+
+    const initialLang =
+      new URLSearchParams(location.search).get('lang') ||
+      localStorage.getItem('lang') ||
+      'kr';
+
+    updateFanconLanguage(initialLang);
+  })();
+</script>
+
+</body>
+</html>
