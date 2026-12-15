@@ -21,7 +21,17 @@
 
   <!-- Homepage-only styles -->
   <style>
+    /* Temporary Fan Con accent, inspired by the official poster. */
+    :root { --fancon-accent: #c9b4e1; }
     #homeFeature { background: #1b1b1b; color: #fff; }
+    .hybrid-navbar .nav-menu a.fancon-notice,
+    #mainMenu .offcanvas-body > a.fancon-notice {
+      color: var(--fancon-accent);
+    }
+    .hybrid-navbar .nav-menu a.fancon-notice:hover,
+    #mainMenu .offcanvas-body > a.fancon-notice:hover {
+      color: #e8d9fa;
+    }
     .home-event {
       min-height: 100vh;
       min-height: 100svh;
@@ -31,7 +41,7 @@
       background: radial-gradient(ellipse at 28% 48%, #303030 0%, #1b1b1b 62%);
     }
     .home-event-inner { max-width: 1120px; width: 100%; margin: 0 auto; }
-    .home-event-copy { padding-left: 22px; }
+    .home-event-copy { padding-left: 6px; }
     /* Keep the social rail on the far left, separate from the poster. */
     @media (min-width: 992px) {
       .home-event { padding-left: max(7vw, 92px); }
@@ -47,11 +57,11 @@
     }
     .home-event-kicker {
       font-size: .78rem; font-weight: 600; letter-spacing: .24em;
-      color: #bcbcbc; margin-bottom: 24px;
+      color: var(--fancon-accent); margin-bottom: 24px;
     }
     .home-event-title {
-      font-size: clamp(1.5rem, 3.3vw, 3rem); font-weight: 700;
-      line-height: 1.2; letter-spacing: .04em; margin: 0 0 10px;
+      font-size: clamp(1.45rem, 2.15vw, 2.1rem); font-weight: 700;
+      line-height: 1.2; letter-spacing: .025em; margin: 0 0 10px;
     }
     .home-event-name {
       font-size: clamp(2.4rem, 5.3vw, 4.7rem); font-weight: 500;
@@ -61,17 +71,18 @@
     .home-event-date { font-size: clamp(.95rem, 1.5vw, 1.15rem); margin-bottom: 8px; color: #eee; }
     .home-event-venue { color: #bcbcbc; font-size: .95rem; margin-bottom: 32px; }
     .home-event-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 18px;
-      border: 1px solid #ddd; padding: 13px 26px; color: #fff;
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 24px;
+      width: 230px; max-width: 100%; min-height: 46px;
+      border: 1px solid var(--fancon-accent); padding: 13px 24px; color: var(--fancon-accent);
       text-decoration: none; font-size: .85rem; font-weight: 600; letter-spacing: .08em;
       transition: background .2s, color .2s;
     }
-    .home-event-btn:hover { background: #eee; color: #1b1b1b; }
+    .home-event-btn:hover { background: var(--fancon-accent); color: #1b1b1b; }
     .home-event-poster {
       display: block; width: 100%; max-width: 440px; height: auto;
       max-height: 65vh; max-height: 65svh; object-fit: contain; margin: 0 auto;
     }
-    #homeFeature a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+    #homeFeature a:focus-visible { outline: 2px solid var(--fancon-accent); outline-offset: 5px; }
     @media (min-width: 992px) and (max-width: 1199.98px) {
       .hybrid-navbar .nav-menu { gap: .85rem !important; }
       .hybrid-navbar .nav-menu a { font-size: .78rem; letter-spacing: 1.6px; }
@@ -92,7 +103,7 @@
       .home-event-title { font-size: 1.45rem; margin-bottom: 8px; }
       .home-event-name { font-size: clamp(2.2rem, 9vw, 3rem); margin-bottom: 18px; }
       .home-event-venue { margin-bottom: 20px; }
-      .home-event-btn { padding: 11px 22px; }
+      .home-event-btn { padding: 11px 22px; width: 230px; }
     }
     @media (max-height: 650px) and (max-width: 991.98px) {
       #mainMenu .offcanvas-body { justify-content: flex-start !important; overflow-y: auto; }
@@ -116,7 +127,7 @@
       <a href="gallery.html" class="js-lang-link">GALLERY</a>
       <a href="video.html" class="js-lang-link">VIDEO</a>
       <a href="archive.html" class="js-lang-link">ARCHIVE</a>
-      <a href="fancon.html" class="js-lang-link">NOTICE</a>
+      <a href="fancon.html" class="js-lang-link fancon-notice">NOTICE</a>
     </div>
     <div class="lang-dropdown ms-4 pe-3">
       <button class="lang-current" id="langToggle" type="button">KR <i class="bi bi-caret-down-fill"></i></button>
@@ -145,7 +156,7 @@
     <a href="gallery.html" class="js-lang-link">GALLERY</a>
     <a href="video.html" class="js-lang-link">VIDEO</a>
     <a href="archive.html" class="js-lang-link">ARCHIVE</a>
-    <a href="fancon.html" class="js-lang-link">NOTICE</a>
+    <a href="fancon.html" class="js-lang-link fancon-notice">NOTICE</a>
     <div class="d-flex justify-content-center gap-5">
       <a href="https://youtube.com/@woobin0401" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
       <a href="https://instagram.com/binujeong" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
