@@ -1,157 +1,222 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="WOOBIN">
-    <meta property="og:description" content="WOOBIN Website">
-    <meta property="og:image" content="assets/images/card.png">
-    <meta property="og:url" content="https://dalbitbin.github.io/binujeong.com/index.html">
-    <meta property="og:type" content="website">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="WOOBIN">
+  <meta property="og:description" content="WOOBIN Website">
+  <meta property="og:image" content="https://binujeong.com/assets/images/card.png">
+  <meta property="og:url" content="https://binujeong.com/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WOOBIN">
+  <meta name="twitter:description" content="WOOBIN Website">
+  <meta name="twitter:image" content="https://binujeong.com/assets/images/card.png">
+  <title>WOOBIN</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="WOOBIN">
-    <meta name="twitter:description" content="WOOBIN Website">
-    <meta name="twitter:image" content="assets/images/card.png">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard/dist/web/static/pretendard.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-
-    <title>WOOBIN</title>
-    <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2">
-    <link rel="stylesheet" href="style.css">
+  <!-- Homepage-only styles -->
+  <style>
+    #homeFeature { background: #1b1b1b; color: #fff; }
+    .home-event {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 112px 7vw 64px;
+      background: radial-gradient(ellipse at 28% 48%, #303030 0%, #1b1b1b 62%);
+    }
+    .home-event-inner { max-width: 1120px; width: 100%; margin: 0 auto; }
+    .home-event-copy { padding-left: 22px; }
+    /* Keep the social rail on the far left, separate from the poster. */
+    @media (min-width: 992px) {
+      .home-event { padding-left: max(7vw, 92px); }
+      .hybrid-navbar .hybrid-icons {
+        position: fixed;
+        left: 0;
+        right: auto;
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+        width: auto;
+      }
+    }
+    .home-event-kicker {
+      font-size: .78rem; font-weight: 600; letter-spacing: .24em;
+      color: #bcbcbc; margin-bottom: 24px;
+    }
+    .home-event-title {
+      font-size: clamp(1.5rem, 3.3vw, 3rem); font-weight: 700;
+      line-height: 1.2; letter-spacing: .04em; margin: 0 0 10px;
+    }
+    .home-event-name {
+      font-size: clamp(2.4rem, 5.3vw, 4.7rem); font-weight: 500;
+      line-height: 1.18; letter-spacing: -.035em; margin: 0 0 30px;
+      overflow-wrap: break-word;
+    }
+    .home-event-date { font-size: clamp(.95rem, 1.5vw, 1.15rem); margin-bottom: 8px; color: #eee; }
+    .home-event-venue { color: #bcbcbc; font-size: .95rem; margin-bottom: 32px; }
+    .home-event-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 18px;
+      border: 1px solid #ddd; padding: 13px 26px; color: #fff;
+      text-decoration: none; font-size: .85rem; font-weight: 600; letter-spacing: .08em;
+      transition: background .2s, color .2s;
+    }
+    .home-event-btn:hover { background: #eee; color: #1b1b1b; }
+    .home-event-poster {
+      display: block; width: 100%; max-width: 440px; height: auto;
+      max-height: 65vh; max-height: 65svh; object-fit: contain; margin: 0 auto;
+    }
+    #homeFeature a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+    @media (min-width: 992px) and (max-width: 1199.98px) {
+      .hybrid-navbar .nav-menu { gap: .85rem !important; }
+      .hybrid-navbar .nav-menu a { font-size: .78rem; letter-spacing: 1.6px; }
+      .hybrid-navbar .lang-dropdown { margin-left: .75rem !important; padding-right: 0 !important; }
+    }
+    @media (max-width: 991.98px) {
+      .home-event { padding: 112px 5vw 64px; }
+      .home-event-copy { padding-left: 0; }
+      .hybrid-navbar { background: rgba(27,27,27,.94); }
+      #mainMenu .offcanvas-body { padding-top: 96px; }
+      #mainMenu .offcanvas-body > a { margin: 11px 0; font-size: 1.25rem; }
+      #mainMenu .offcanvas-body > .d-flex a { font-size: 1.25rem; }
+    }
+    @media (max-width: 767.98px) {
+      .home-event { padding: 102px 20px 48px; text-align: center; }
+      .home-event-poster { max-width: 310px; max-height: 43vh; max-height: 43svh; }
+      .home-event-kicker { margin-bottom: 12px; font-size: .72rem; }
+      .home-event-title { font-size: 1.45rem; margin-bottom: 8px; }
+      .home-event-name { font-size: clamp(2.2rem, 9vw, 3rem); margin-bottom: 18px; }
+      .home-event-venue { margin-bottom: 20px; }
+      .home-event-btn { padding: 11px 22px; }
+    }
+    @media (max-height: 650px) and (max-width: 991.98px) {
+      #mainMenu .offcanvas-body { justify-content: flex-start !important; overflow-y: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .home-event-btn { transition: none; }
+    }
+  </style>
 </head>
-
 <body>
 <!-- ================= NAVBAR ================= -->
 <nav class="navbar hybrid-navbar px-4">
   <div class="container-fluid d-flex align-items-center">
-
-    <!-- Logo -->
-    <a class="navbar-brand hybrid-logo" href="/">
-      <img src="assets/images/woobin-logo.svg" class="logo-img">
+    <a class="navbar-brand hybrid-logo js-lang-link" href="index.html">
+      <img src="assets/images/woobin-logo.svg" class="logo-img" alt="WOOBIN Home">
     </a>
-
     <div class="flex-grow-1"></div>
-
-    <!-- Desktop Menu -->
-      <div class="nav-menu d-none d-lg-flex gap-4 align-items-center pe-2">
-        <a href="profile.html" class="js-lang-link">PROFILE</a>
-        <a href="discography.html" class="js-lang-link">DISCOGRAPHY</a>
-        <a href="gallery.html" class="js-lang-link">GALLERY</a>
-        <a href="video.html" class="js-lang-link">VIDEO</a>
-        <a href="archive.html" class="js-lang-link">ARCHIVE</a>
-      </div>
-
-    <!-- Trans toggle -->
+    <div class="nav-menu d-none d-lg-flex gap-4 align-items-center pe-2">
+      <a href="profile.html" class="js-lang-link">PROFILE</a>
+      <a href="discography.html" class="js-lang-link">DISCOGRAPHY</a>
+      <a href="gallery.html" class="js-lang-link">GALLERY</a>
+      <a href="video.html" class="js-lang-link">VIDEO</a>
+      <a href="archive.html" class="js-lang-link">ARCHIVE</a>
+      <a href="fancon.html" class="js-lang-link">NOTICE</a>
+    </div>
     <div class="lang-dropdown ms-4 pe-3">
-      <button class="lang-current" id="langToggle" type="button">
-        KR <i class="bi bi-caret-down-fill"></i>
-      </button>
-
+      <button class="lang-current" id="langToggle" type="button">KR <i class="bi bi-caret-down-fill"></i></button>
       <div class="lang-menu" id="langMenu">
         <div class="lang-item" data-lang="kr">KR</div>
         <div class="lang-item" data-lang="en">EN</div>
       </div>
     </div>
-
-    <!-- Mobile Hamburger -->
-    <button class="menu-toggle d-lg-none" type="button"
-      data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Open menu">
-      <span></span>
-      <span></span>
-      <span></span>
+    <button class="menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Open menu">
+      <span></span><span></span><span></span>
     </button>
-
-    
     <div class="hybrid-icons d-none d-lg-flex flex-column py-5 px-4">
-        <a href="https://youtube.com/@woobin0401" target="_blank">
-          <i class="bi bi-youtube"></i>
-        </a>
-        <a href="https://instagram.com/binujeong" target="_blank">
-          <i class="bi bi-instagram"></i>
-        </a>
-        <a href="https://www.tiktok.com/@binujeong00" target="_blank">
-          <i class="bi bi-tiktok"></i>
-        </a>
-        <a href="https://www.yes24.com/product/goods/162930885" target="_blank">
-          <i class="bi bi-bag-heart-fill"></i>
-        </a>
+      <a href="https://youtube.com/@woobin0401" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+      <a href="https://instagram.com/binujeong" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+      <a href="https://www.tiktok.com/@binujeong00" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+      <a href="https://www.yes24.com/product/goods/162930885" target="_blank" rel="noopener noreferrer" aria-label="Album store"><i class="bi bi-bag-heart-fill"></i></a>
     </div>
-
   </div>
 </nav>
 
-<!-- ================= OFFCANVAS ================= -->
- <div class="offcanvas offcanvas-top full-menu"
-     tabindex="-1"
-     id="mainMenu">
-
+<!-- ================= MOBILE MENU ================= -->
+<div class="offcanvas offcanvas-top full-menu" tabindex="-1" id="mainMenu" aria-label="Main menu">
   <div class="offcanvas-body d-flex flex-column justify-content-center align-items-center text-center">
-
-         <a href="profile.html" class="js-lang-link">PROFILE</a>
-        <a href="discography.html" class="js-lang-link">DISCOGRAPHY</a>
-        <a href="gallery.html" class="js-lang-link">GALLERY</a>
-        <a href="video.html" class="js-lang-link">VIDEO</a>
-        <a href="archive.html" class="js-lang-link">ARCHIVE</a>
-
-    <!-- Mobile Social -->
+    <a href="profile.html" class="js-lang-link">PROFILE</a>
+    <a href="discography.html" class="js-lang-link">DISCOGRAPHY</a>
+    <a href="gallery.html" class="js-lang-link">GALLERY</a>
+    <a href="video.html" class="js-lang-link">VIDEO</a>
+    <a href="archive.html" class="js-lang-link">ARCHIVE</a>
+    <a href="fancon.html" class="js-lang-link">NOTICE</a>
     <div class="d-flex justify-content-center gap-5">
-      <a href="https://youtube.com/@woobin0401" target="_blank">
-        <i class="bi bi-youtube"></i>
-      </a>
-      <a href="https://instagram.com/binujeong" target="_blank">
-        <i class="bi bi-instagram"></i>
-      </a>
-      <a href="https://www.tiktok.com/@binujeong00" target="_blank">
-        <i class="bi bi-tiktok"></i>
-      </a>
-        <a href="https://www.yes24.com/product/goods/162930885" target="_blank">
-          <i class="bi bi-bag-heart-fill"></i>
-        </a>
+      <a href="https://youtube.com/@woobin0401" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+      <a href="https://instagram.com/binujeong" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+      <a href="https://www.tiktok.com/@binujeong00" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+      <a href="https://www.yes24.com/product/goods/162930885" target="_blank" rel="noopener noreferrer" aria-label="Album store"><i class="bi bi-bag-heart-fill"></i></a>
     </div>
-
   </div>
 </div>
 
-
-<!-- ================= HOME SECTION ================= -->
-<section class="home">
-  <!-- Video -->
-  <video autoplay muted loop playsinline
-         class="home-video"
-         poster="photo.png"
-         disablePictureInPicture>
-    <source src="assets/video/woobin-mv.webm" type="video/webm">
-  </video>
-
-  <!-- Overlay -->
-  <div class="home-overlay"></div>
-
-  <!-- Hero Content -->
-  <div class="home-content">
-  <a href="https://youtu.be/bvhLk0Hiu3A"
-     target="_blank"
-     rel="noopener noreferrer"
-     class="hero-link">
-    <h1 class="text-white">싫더라</h1>
-    <p class="hero-subtitle">First Single Album</p>
-
-    <!--<p class="hero-cta">
-      <i class="bi bi-play-circle"></i>
-      Watch Music Video
-    </p>-->
-  </a>
-</div>
-
-</section>
-
-
+<!-- ================= UPCOMING EVENT ================= -->
+<main id="homeFeature">
+  <section class="home-event" aria-labelledby="home-event-heading">
+    <div class="home-event-inner">
+      <div class="row align-items-center g-4 g-lg-5">
+        <!-- Left: use the same official poster as fancon.html -->
+        <div class="col-md-6">
+          <img class="home-event-poster" src="assets/images/fancon-poster.jpg"
+               alt="WOOBIN FAN CONCERT 〈그때, 너에게〉" fetchpriority="high">
+        </div>
+        <!-- Right: concert details (below the poster on mobile) -->
+        <div class="col-md-6">
+          <div class="home-event-copy">
+            <p class="home-event-kicker">UPCOMING EVENT</p>
+            <p class="home-event-title">WOOBIN FAN CONCERT</p>
+            <h1 id="home-event-heading" class="home-event-name">그때, 너에게</h1>
+            <p class="home-event-date">2027.01.02 (SAT) · 19:40 KST</p>
+            <p class="home-event-venue" data-home-en="Unplugged Hongdae, Seoul">언플러그드 홍대, 서울</p>
+            <a class="home-event-btn js-lang-link" href="fancon.html">
+              <span data-home-en="VIEW DETAILS">자세히 보기</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <!-- ================= SCRIPTS ================= -->
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Keep homepage translations in this file and use the existing KR/EN dropdown.
+  (() => {
+    const translations = Array.from(document.querySelectorAll('[data-home-en]')).map(el => ({
+      el, kr: el.textContent, en: el.dataset.homeEn
+    }));
+    // Preserve relative paths, including when testing a GitHub Pages project URL.
+    const links = Array.from(document.querySelectorAll('.js-lang-link')).map(el => ({el, href: el.getAttribute('href')}));
+    function updateHomeLanguage(lang) {
+      lang = lang === 'en' ? 'en' : 'kr';
+      document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
+      translations.forEach(({el, kr, en}) => { el.textContent = lang === 'en' ? en : kr; });
+      links.forEach(({el, href}) => {
+        const url = new URL(href, location.href);
+        url.searchParams.set('lang', lang);
+        el.setAttribute('href', url.pathname + url.search + url.hash);
+      });
+    }
+    window.setLang = updateHomeLanguage;
+    // Fallback for local versions of script.js without the setLang hook.
+    document.addEventListener('DOMContentLoaded', () => {
+      let saved = 'kr';
+      try { saved = localStorage.getItem('lang') || 'kr'; } catch (e) {}
+      updateHomeLanguage(new URLSearchParams(location.search).get('lang') || saved);
+      document.querySelectorAll('.lang-item[data-lang]').forEach(item => {
+        item.addEventListener('click', () => updateHomeLanguage(item.dataset.lang));
+      });
+    });
+  })();
+
+</script>
 <script src="script.js"></script>
 </body>
 </html>
